@@ -453,4 +453,10 @@ export const calendarData = [
     date: "2027-04-04",
     tag: "Junior",
   },
+  {
+    id: 76,
+    title: "Arbeitseinsatz - Laub beseitigen",
+    date: "2026-12-10",
+    tag: "Allgemein",
+  },
 ];
