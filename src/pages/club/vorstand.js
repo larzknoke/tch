@@ -16,13 +16,13 @@ function Vorstand() {
       email: "info@tc1928.com",
       image: "/images/vorstand/kj.jpg",
     },
-    {
-      position: "2. Vorsitzender",
-      name: "Erdal Kilic",
-      taetigkeit: "Anlagenpflege und Instandhaltung",
-      email: "info@tc1928.com",
-      image: "/images/vorstand/ek.jpg",
-    },
+    // {
+    //   position: "2. Vorsitzender",
+    //   name: "Erdal Kilic",
+    //   taetigkeit: "Anlagenpflege und Instandhaltung",
+    //   email: "info@tc1928.com",
+    //   image: "/images/vorstand/ek.jpg",
+    // },
     {
       position: "Kassenwart",
       name: "Uta Holz",

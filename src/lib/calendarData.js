@@ -227,8 +227,8 @@ export const calendarData = [
   },
   {
     id: 38,
-    title: "Jahreshauptversammlung",
-    date: "2027-02-26",
+    title: "Jahreshauptversammlung, 18.00 Uhr",
+    date: "2027-03-18",
     tag: "Allgemein",
   },
   {
@@ -439,6 +439,18 @@ export const calendarData = [
     id: 73,
     title: "Holzminden Sylvester Finale 2027, 27.-30.12.",
     date: "2027-12-27",
+    tag: "Junior",
+  },
+  {
+    id: 74,
+    title: "1. Höxter/Holzminden Junior Open U8 / U9 / U10",
+    date: "2027-01-17",
+    tag: "Junior",
+  },
+  {
+    id: 75,
+    title: "2. Höxter/Holzminden Junior Open U8 / U9 / U10",
+    date: "2027-04-04",
     tag: "Junior",
   },
 ];
