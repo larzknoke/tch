@@ -24,6 +24,12 @@ import { useState, useEffect } from "react";
 import { toaster } from "@/components/ui/toaster";
 import Link from "next/link";
 import BallLoader from "@/components/ui/loading-ball";
+import { getOrderStatistics } from "@/lib/order-statistics.mjs";
+
+const currencyFormatter = new Intl.NumberFormat("de-DE", {
+  style: "currency",
+  currency: "EUR",
+});
 
 export default function OrdersAdmin() {
   const [orders, setOrders] = useState(null);
@@ -305,6 +311,8 @@ export default function OrdersAdmin() {
     ),
   );
 
+  const statistics = orders ? getOrderStatistics(orders) : null;
+
   return (
     <VStack py={5} gap={5} placeItems="flex-start">
       <HStack wrap="wrap">
@@ -450,6 +458,78 @@ export default function OrdersAdmin() {
         </Box>
       ) : (
         <BallLoader />
+      )}
+
+      {statistics && !loading && (
+        <Box
+          width="100%"
+          borderWidth="1px"
+          borderRadius="md"
+          p={4}
+          bgColor={"white"}
+        >
+          <Text fontWeight="bold" fontSize="lg" mb={1}>
+            Bestellstatistik
+          </Text>
+          <Text fontSize="sm" color="gray.600" mb={3}>
+            Alle Bestellungen unabhängig vom Status, nach Produkt gruppiert.
+            Sammelbestellungen können noch nicht endgültig bepreist sein;
+            angezeigt werden die gespeicherten Beträge.
+          </Text>
+          {statistics.products.length > 0 ? (
+            <Box overflowX="auto">
+              <Table.Root size="sm">
+                <Table.Header>
+                  <Table.Row>
+                    <Table.ColumnHeader>Produkt</Table.ColumnHeader>
+                    <Table.ColumnHeader textAlign="end">
+                      Menge
+                    </Table.ColumnHeader>
+                    <Table.ColumnHeader textAlign="end">
+                      Positionssumme
+                    </Table.ColumnHeader>
+                  </Table.Row>
+                </Table.Header>
+                <Table.Body>
+                  {statistics.products.map((product) => (
+                    <Table.Row key={product.productId}>
+                      <Table.Cell>
+                        {product.name}
+                        {product.sizes.length > 0 && (
+                          <Text as="span" color="gray.400" fontSize="sm" ml={2}>
+                            (
+                            {product.sizes
+                              .map(
+                                ({ size, quantity }) => `${size}: ${quantity}`,
+                              )
+                              .join(", ")}
+                            )
+                          </Text>
+                        )}
+                      </Table.Cell>
+                      <Table.Cell textAlign="end">
+                        {product.quantity}
+                      </Table.Cell>
+                      <Table.Cell textAlign="end">
+                        {currencyFormatter.format(product.amountCents / 100)}
+                      </Table.Cell>
+                    </Table.Row>
+                  ))}
+                </Table.Body>
+              </Table.Root>
+            </Box>
+          ) : (
+            <Text fontSize="sm">Keine Bestellpositionen vorhanden.</Text>
+          )}
+          <VStack align="stretch" gap={1} mt={4} fontWeight="bold">
+            <HStack justify="space-between">
+              <Text>Summe aller Bestellungen</Text>
+              <Text>
+                {currencyFormatter.format(statistics.ordersTotalCents / 100)}
+              </Text>
+            </HStack>
+          </VStack>
+        </Box>
       )}
 
       <Dialog.Root
